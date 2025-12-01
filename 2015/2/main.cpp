@@ -2,6 +2,7 @@
 #include <iostream>
 #include <sstream>
 #include <algorithm>
+#include <vector>
 
 int main() {
   std::ifstream MyFile("file.txt");
@@ -14,6 +15,7 @@ int main() {
   std::string line;
 
   int total = 0;
+  int totalRibbon = 0;
 
   while (std::getline(MyFile, line)) {
     std::stringstream ss(line);
@@ -43,8 +45,21 @@ int main() {
 
     int slack = std::min({ lw, wh, hl });
     //std::cout << hl << std::endl;
+    /*
+    std::vector<int> myVec = {l,w,h};
+    auto max_it = std::max_element(myVec.begin(), myVec.end());
+    myVec.erase(max_it);
+    totalRibbon += myVec[0] * 2;
+    totalRibbon += myVec[1] * 2;
+    */
+
+    int maxDim = std::max(l,std::max(h,w));
+    totalRibbon += ((2*l+2*w+2*h) - 2*maxDim);
+    totalRibbon += l * h * w;
+
     total += slack;
   }
 
   std::cout << total << std::endl;
+  std::cout << totalRibbon << std::endl;
 }
